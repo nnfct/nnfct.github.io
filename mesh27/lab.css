@@ -1,0 +1,63 @@
+.experiment {
+  display: grid; grid-template-columns: 49% 47%; justify-content: space-between;
+  align-items: center; padding: clamp(50px,6vw,86px) 0;
+}
+h1 { font-size: clamp(56px, 6.15vw, 88px); line-height: .99; margin: .27em 0 .32em }
+.lead { max-width: 26em; font-size: clamp(18px, 1.55vw, 22px) }
+#run {
+  background: var(--accent); color: var(--paper); border: 0; padding: 14px 21px;
+  font-size: 1rem; font-weight: 600; min-width: 218px; text-align: left; margin-top: 10px;
+}
+#run span { float: right; margin-left: 20px }
+#run:disabled { opacity: .7; cursor: wait }
+#run:enabled:hover { background: var(--ink) }
+#hint, .links + .fine { font-size: .79rem; margin-top: 14px }
+figure { max-width: none }
+.drawing { display: grid; grid-template-columns: 1fr 1fr; text-align: center; padding: 8px 0 20px }
+.drawing::before { content: "+"; padding: 0; font-size: 1rem; background: transparent }
+.drawing > div { font-size: .81rem; color: var(--muted) }
+.drawing svg { display: block; width: 100%; aspect-ratio: 386/450 }
+.drawing line { stroke: var(--ink); stroke-width: 2 }
+.drawing circle { fill: var(--ink); stroke: var(--paper); stroke-width: 4 }
+.drawing .reader { fill: #cd411c }
+.drawing .dot { fill: var(--paper); stroke: none }
+.drawing strong { color: var(--accent); font: 600 1.05rem var(--mono) }
+.drawing b { display: block; color: var(--ink); font-size: .93rem; margin-bottom: 3px }
+figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 20px; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px }
+.legend { display: flex }
+section { padding: 44px 0 53px }
+section > div { min-width: 0 }
+section p, .links { margin-top: 16px }
+section h3 { font-size: clamp(1.85rem, 3vw, 2.7rem) }
+progress { width: 100%; height: 8px; margin-top: 16px; accent-color: var(--accent) }
+table { margin-top: 24px }
+.mismatch { color: var(--accent) }
+#plot { margin: 26px 0 14px }
+#plot p { font-size: .95rem; display: flex; row-gap: 3px; flex-wrap: wrap; justify-content: space-between; gap: 6px; align-items: baseline }
+#plot p span { font: .82rem/1.5 var(--mono); font-variant-numeric: tabular-nums }
+.bar { position: relative; height: 22px; margin: 6px 0 16px; background: #e9e9de }
+.bar::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; border-left: 1px solid var(--ink) }
+.bar i { position: absolute; height: 100%; background-color: var(--ink) }
+.bar i.loss { background-color: var(--accent) }
+details { margin-top: 16px; border-top: 1px solid var(--rule) }
+pre { font: .8rem/1.65 var(--mono); overflow-wrap: anywhere }
+#copy-report { margin-right: 10px }
+#report a { overflow-wrap: anywhere }
+@media (max-width: 850px) {
+  .experiment { grid-template-columns: 1fr; padding: 42px 0 34px; gap: 36px }
+  .experiment figure { width: min(100%,500px) }
+  h1 { font-size: clamp(42px, 11.7vw, 72px); max-width: 13ch }
+  .drawing svg { margin: auto; max-width: 192px }
+  .drawing b { font-size: clamp(12px, 3.5vw, 16px) }
+  .drawing > div { font-size: .73rem }
+  .legend, figcaption { font-size: .74rem }
+}
+@media (max-width: 430px) {
+  #scores th:first-child { width: 28% }
+  #scores table { font-size: clamp(11px,3.6vw,15px) }
+  section { padding: 36px 0 }
+  .links { flex-wrap: wrap; row-gap: 14px }
+  h2.label { margin-bottom: 14px }
+  #report .links { display: grid; gap: 16px }
+  #hint { line-height: 1.4 }
+}
