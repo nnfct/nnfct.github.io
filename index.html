@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Geonwoo Byun — Independent AI researcher</title>
+  <meta name="description" content="Geonwoo Byun studies memory retrieval and message passing in Transformers. Explore Mesh27, compare grid layouts and reproduce the benchmark results.">
+  <meta name="author" content="Geonwoo Byun">
+  <meta name="theme-color" content="#faf8f2">
+  <link rel="canonical" href="https://nnfct.github.io/">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://nnfct.github.io/">
+  <meta property="og:title" content="Geonwoo Byun — Independent AI researcher">
+  <meta property="og:description" content="How do Transformers retrieve information through a relay? Explore the Mesh27 benchmark and its results.">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Geonwoo Byun",
+    "jobTitle": "Independent AI researcher",
+    "url": "https://nnfct.github.io/",
+    "sameAs": ["https://orcid.org/0009-0002-5021-1538", "https://www.linkedin.com/in/geon-woo-byun/"]
+  }
+  </script>
+  <script src="assets/mesh.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="./"><img src="assets/mark.svg" width="34" height="34" alt="">Geonwoo Byun</a>
+    <nav aria-label="Main">
+      <a href="#research">Research</a>
+      <a href="#writing">Writing</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+  <main id="main">
+    <div class="hero">
+      <div>
+        <p class="label intro">Independent AI researcher <span>·</span> Seoul</p>
+        <h1>Geonwoo Byun</h1>
+        <p class="lead">I study how Transformers retrieve information when messages have to travel through other nodes.</p>
+        <p>I’m also the founder of SeulAX.</p>
+        <div class="links">
+          <a href="https://orcid.org/0009-0002-5021-1538">ORCID</a>
+          <a href="https://github.com/nnfct/mesh27">GitHub</a>
+          <a href="https://www.linkedin.com/in/geon-woo-byun/">LinkedIn</a>
+        </div>
+      </div>
+      <figure aria-label="Mesh27 grid">
+        <div class="drawing">
+          <svg id="mesh" viewBox="-200 -220 400 440" role="img" aria-labelledby="grid-title">
+            <title id="grid-title">Mesh27 on a 3 × 3 × 3 grid</title>
+          </svg>
+        </div>
+        <noscript><p>Mesh27 compares two ways to place 13 readers and 14 memory banks on a 3 × 3 × 3 grid. See the results below.</p></noscript>
+        <figcaption hidden>
+          <div class="controls">
+            <div role="group" aria-label="Mesh27 layout">
+              <button aria-pressed="true" data-layout="C">Layout C</button>
+              <button aria-pressed="false" data-layout="P">Layout P</button>
+            </div>
+            <div class="legend"><span>13 readers</span><span>14 banks</span></div>
+          </div>
+          <p class="readout" aria-live="polite" aria-atomic="true"></p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <section id="research" aria-labelledby="research-heading">
+      <h2 class="label" id="research-heading">Research</h2>
+      <div>
+        <div class="title"><h3>Mesh27</h3><span class="label">Research software · v1.2.0</span></div>
+        <p class="question">Does reaching more memory banks help a Transformer read them?</p>
+        <p>In this simulated 3 × 3 × 3 grid, each reader asks for the value stored under a particular key. Messages move one cell per round through a shared face. Of 182 possible reader–bank pairs, the checkerboard layout C connects 54 directly. Layout P connects only 36 directly, but another 57 can communicate through a relay.</p>
+        <p>The effect of switching to P depended on what the relay sent. Accuracy fell when the relay merged messages using recurrent attention. It rose when the relay forwarded full packets, which generally require more storage and transport.</p>
+        <table>
+          <caption>Two-round accuracy across ten paired seeds</caption>
+          <thead><tr><th scope="col">Communication rule</th><th scope="col">C</th><th scope="col">P</th><th scope="col">P − C</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Recurrent merged attention</th><td>38.45%</td><td>30.20%</td><td>−8.25 pp</td></tr>
+            <tr><th scope="row">Original packets, full</th><td>38.43%</td><td>57.32%</td><td>+18.89 pp</td></tr>
+          </tbody>
+        </table>
+        <p class="fine">Differences are in percentage points (pp). These results cover the two-hop task only.</p>
+        <div class="links">
+          <a href="https://github.com/nnfct/mesh27/tree/v1.2.0">Source code</a>
+          <a href="https://github.com/nnfct/mesh27/blob/v1.2.0/results/trials.csv">Per-seed results</a>
+          <a href="https://doi.org/10.5281/zenodo.25678253">Zenodo</a>
+        </div>
+        <details>
+          <summary>Reproduce the checks</summary>
+          <p>With Git and Python 3.12, run the following commands to verify the release files and recompute paired results from the saved counts.</p>
+          <pre><code>git clone --branch v1.2.0 https://github.com/nnfct/mesh27.git
+cd mesh27
+python3 check.py</code></pre>
+          <p>The <a href="https://github.com/nnfct/mesh27/actions/workflows/replay.yml">GitHub Actions workflow</a> runs internal checks. Training and full model replay are separate steps. See the <a href="https://github.com/nnfct/mesh27/blob/v1.2.0/README.md">reproduction instructions</a>.</p>
+        </details>
+        <details>
+          <summary>Cite Mesh27</summary>
+          <p id="citation">Geonwoo Byun (2026). Mesh27: A Reproducible Benchmark for Two-Hop Retrieval in Transformer Meshes (v1.2.0) [Research software]. https://doi.org/10.5281/zenodo.25678253</p>
+          <button id="copy" hidden>Copy citation</button>
+          <span class="fine" role="status"></span>
+        </details>
+        <p class="fine">This independent research software has not been peer reviewed. OpenAI Codex assisted extensively with design, code, execution, analysis and writing.</p>
+      </div>
+    </section>
+    <section id="writing" aria-labelledby="writing-heading">
+      <h2 class="label" id="writing-heading">Writing</h2>
+      <div>
+        <h3 class="paper">When an Early Read Hurts Two-Hop Retrieval in a Graph Transformer</h3>
+        <p class="fine">Working paper · Not peer reviewed</p>
+        <div class="links"><a href="https://www.linkedin.com/in/geon-woo-byun/details/publications/">Publication listing on LinkedIn</a></div>
+      </div>
+    </section>
+    <section id="contact" aria-labelledby="contact-heading">
+      <h2 class="label" id="contact-heading">Contact</h2>
+      <div>
+        <p class="question">Questions about the research?</p>
+        <div class="links"><a href="https://www.linkedin.com/in/geon-woo-byun/">Message me on LinkedIn</a></div>
+      </div>
+    </section>
+  </main>
+  <footer><span>© 2026 Geonwoo Byun</span><a href="https://orcid.org/0009-0002-5021-1538">ORCID 0009-0002-5021-1538</a></footer>
+</body>
+</html>
